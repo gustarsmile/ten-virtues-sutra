@@ -1,5 +1,5 @@
 import { el, button, append } from './dom.js';
-import { SOURCE } from '../config.js';
+import { SOURCE, FEEDBACK_URL } from '../config.js';
 
 // CBETA 資料庫使用說明（再加工發行時須附上；原文照錄自 https://www.cbeta.org/copyright）
 const CBETA_NOTICE = [
@@ -33,6 +33,14 @@ export function renderAbout(root, ctx) {
   const { store, go } = ctx;
   const page = el('section', 'page about');
   append(page, el('p', 'ch-kicker', '版權頁'), el('h1', null, '關於本書'));
+
+  const feedback = link('我要回饋', FEEDBACK_URL);
+  feedback.className = 'btn primary about-feedback';
+  page.appendChild(section(
+    '發現錯誤，或有建議？',
+    el('p', null, '哪裡講錯、哪裡不好操作、哪裡可以改善，都歡迎告訴我們。想匿名也可以。'),
+    feedback,
+  ));
 
   page.appendChild(section(
     '經文',

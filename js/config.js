@@ -9,6 +9,9 @@ export const BOOK_URL = 'https://edu.omilkyway.org/ten-virtues-sutra/';
 // 代碼本身寫在 index.html 的 <head>；換 ID 時兩邊要一起改（tests/html.test.js 會檢查）。
 export const GA_MEASUREMENT_ID = 'G-3K95NEBV8G';
 
+// 讀者回饋表單（SuiteDash 的 Support Form，四本書和作品首頁共用同一張）
+export const FEEDBACK_URL = 'https://support.omilkyway.org/frm/zL9XvRKy4Zbcynvq';
+
 export const SAVE_KEY = 'shishanBook.v1';
 export const DAILY_KEY = 'shishanDaily.v1';
 
