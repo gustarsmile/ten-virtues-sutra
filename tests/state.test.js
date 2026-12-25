@@ -68,6 +68,12 @@ describe('其他進度', () => {
     s.setLast('ch/5');
     expect(s.getLast()).toBe('ch/5');
   });
+  it('lastSeen：最後翻到的新章；回頭重看舊的不算；一章都沒翻過是 null', () => {
+    const s = createStore(memoryStorage());
+    expect(s.lastSeen()).toBeNull();
+    s.markSeen('ch01'); s.markSeen('ch02'); s.markSeen('ch01');
+    expect(s.lastSeen()).toBe('ch02');
+  });
 });
 
 describe('保存', () => {

@@ -2,7 +2,7 @@ import { el, button, append, artFigure, cnNumber } from './dom.js';
 import { BOOK_TITLE, BOOK_URL, TOTAL_PEARLS, SOURCE } from '../config.js';
 import { parseRoute, toHash } from '../router.js';
 
-// 「繼續閱讀」按鈕上的文字：第五章 離邪行／十善配對／十善大地
+// 「繼續閱讀」按鈕上的文字：第五章 離邪行／十善配對
 function lastLabel(ctx, route) {
   const r = parseRoute(toHash(route), ctx.book.chapters.length);
   if (r.name === 'ch') return `第${cnNumber(r.no)}章 ${ctx.book.chapters[r.no - 1].title}`;
@@ -24,8 +24,8 @@ export function renderCover(root, ctx) {
   );
 
   const actions = el('div', 'cover-actions');
-  const last = store.getLast();
-  if (ctx.isPage(last)) {
+  const last = ctx.resume();
+  if (last != null) {
     actions.appendChild(button(`繼續閱讀：${lastLabel(ctx, last)}`, 'btn primary', () => go(last), 'continue'));
     actions.appendChild(button('從頭開始', 'btn', () => go('ch/1'), 'start'));
   } else {

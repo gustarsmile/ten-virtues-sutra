@@ -3,6 +3,7 @@ import { rawWithTerms } from './gloss.js';
 import { benefitList, virtueChapters, chapterRaw, splitSentences } from '../book.js';
 
 const ORDINAL = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const SCENARIO_TITLE = '生活裡的這一條';
 
 // 整列都可以點，但這兩種情況不算「點這一列」：
 // 點在已經展開的白話或註解上（人家在讀）、或是正在拖曳選取文字（想複製經文）
@@ -23,7 +24,7 @@ function passageBlock(block, glossary, plainNodes) {
 
 // 十善各章的功德清單：一條一顆寶珠，點了才亮、才顯示白話
 function benefitsBlock(block, ch, ctx) {
-  const { store, book, go } = ctx;
+  const { store, book } = ctx;
   const total = block.items.length;
   const box = el('div', 'benefits');
 
@@ -33,8 +34,8 @@ function benefitsBlock(block, ch, ctx) {
   box.appendChild(head);
   box.appendChild(el('p', 'hint', '點一下寶珠，看白話並把它點亮。'));
 
-  const done = el('p', 'virtue-done');
-  append(done, el('span', null, '這一善的寶珠全部點亮了，十善大地散開了一方雲霧。'), button('去看看', 'link', () => go('land')));
+  // 只告訴他往下還有什麼，不放連結：這時候人還在讀，被帶到「我的十善大地」就中斷了
+  const done = el('p', 'virtue-done', `這一善的寶珠全部點亮了。往下還有一段經文和「${SCENARIO_TITLE}」。`);
 
   const refresh = () => {
     count.textContent = `已點亮 ${store.litCount(ch.id)}／${total}`;
@@ -124,7 +125,7 @@ function foldBlock(block, glossary) {
 function scenarioSection(ch, ctx) {
   const { store } = ctx;
   const sec = el('section', 'scenario');
-  append(sec, el('h2', null, '生活裡的這一條'), el('p', 'prompt', ch.scenario.prompt));
+  append(sec, el('h2', null, SCENARIO_TITLE), el('p', 'prompt', ch.scenario.prompt));
   const reply = el('p', 'reply');
   reply.hidden = true;
   reply.setAttribute('aria-live', 'polite');

@@ -128,6 +128,11 @@ describe('左右滑翻頁', () => {
     swipe(300, 100, { target: $('.match-board button') });
     expect(window.location.hash).toBe('#/match');
   });
+  it('讀到一半去「我的十善大地」看進度，右滑回到原來那一章，不是最後一章', () => {
+    app.go('ch/3'); app.go('land');
+    swipe(120, 300);
+    expect(window.location.hash).toBe('#/ch/3');
+  });
   it('touchcancel 之後的 touchend 不算數', () => {
     app.go('ch/3');
     touch('touchstart', $('.view'), [pt(300, 300)]);
@@ -149,6 +154,11 @@ describe('鍵盤翻頁', () => {
     for (let i = 0; i < 20; i += 1) key('ArrowRight', { repeat: true });
     expect(window.location.hash).toBe('#/ch/4');
     expect(store.isSeen('ch06')).toBe(false);
+  });
+  it('讀到一半去「我的十善大地」看進度，左鍵回到原來那一章', () => {
+    app.go('ch/3'); app.go('land');
+    key('ArrowLeft');
+    expect(window.location.hash).toBe('#/ch/3');
   });
   it('翻頁後焦點移到新頁的標題（螢幕閱讀器會唸出新的一頁，鍵盤也不會迷路）', () => {
     app.go('ch/3');

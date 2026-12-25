@@ -64,11 +64,22 @@ describe('封面', () => {
       expect($('[data-action="start"]'), last).toBeTruthy();
     }
   });
-  it('上次停在配對或大地，也能繼續', () => {
+  it('上次停在配對，也能繼續', () => {
     app.go('match'); app.go('');
-    expect($('[data-action="continue"]').textContent).toContain('十善配對');
-    app.go('land'); app.go('');
-    expect($('[data-action="continue"]').textContent).toContain('我的十善大地');
+    expect($('[data-action="continue"]').textContent).toBe('繼續閱讀：十善配對');
+  });
+  it('中途去「我的十善大地」看過進度，「繼續閱讀」還是原來讀的那一章', () => {
+    app.go('ch/5'); app.go('land'); app.go('');
+    expect($('[data-action="continue"]').textContent).toBe('繼續閱讀：第五章 離邪行');
+  });
+  it('舊的紀錄停在「我的十善大地」（以前會把它也記成讀到的地方）：接最後翻到的新章；一章都沒翻過就是還沒開始', () => {
+    const at = (seen) => {
+      boot({ storage: memoryStorage({ 'shishanBook.v1': JSON.stringify({ v: 1, pearls: {}, seen, scenario: {}, match: false, last: 'land' }) }) });
+      return $('[data-action="continue"]')?.textContent ?? null;
+    };
+    expect(at(['ch01', 'ch02', 'ch03'])).toBe('繼續閱讀：第三章 離殺生');
+    expect(at(book.chapters.map((c) => c.id))).toBe('繼續閱讀：第十五章 十善大地');
+    expect(at([])).toBeNull();
   });
   it('封面不顯示頂列，其他頁有', () => {
     expect($('.topbar').hidden).toBe(true);
@@ -162,12 +173,26 @@ describe('功德寶珠', () => {
     expect($$('.pearl-row .plain')[2].hidden).toBe(false);
     expect($$('.pearl.lit')).toHaveLength(1);
   });
-  it('全部點亮後出現圓滿訊息', () => {
+  it('全部點亮後出現訊息，人留在這一章：沒有連結把讀到一半的人帶走，進度照樣算', () => {
     app.go('ch/5');
     expect($('.virtue-done').hidden).toBe(true);
     $$('.pearl').forEach((p) => p.click());
     expect($('.virtue-done').hidden).toBe(false);
+    expect($$('.virtue-done button, .virtue-done a')).toHaveLength(0);
+    expect(window.location.hash).toBe('#/ch/5');
     expect(store.isVirtueComplete(book.chapters[4])).toBe(true);
+  });
+  it('訊息說的「往下還有什麼」，和那一章接下來真正有的一樣（十章都是）', () => {
+    for (const ch of book.chapters.filter((c) => c.kind === 'virtue')) {
+      app.go(`ch/${ch.no}`);
+      $$('.pearl').forEach((p) => p.click());
+      expect($('.virtue-done').textContent, ch.id).toBe('這一善的寶珠全部點亮了。往下還有一段經文和「生活裡的這一條」。');
+      // 不用 '.benefits ~ .passage'：happy-dom 15 的「~」會連裡層的節點一起算進來
+      const after = [];
+      for (let n = $('.benefits').nextElementSibling; n; n = n.nextElementSibling) after.push(n.className);
+      expect(after, ch.id).toEqual(['passage']);
+      expect($('.sutra').nextElementSibling.querySelector('h2').textContent, ch.id).toBe('生活裡的這一條');
+    }
   });
   it('每一章的寶珠數等於該章功德條數', () => {
     for (const ch of book.chapters.filter((c) => c.kind === 'virtue')) {
@@ -366,6 +391,38 @@ describe('十善大地', () => {
     expect($$('.land-tile.mist')).toHaveLength(0);
     expect($('.land-complete').hidden).toBe(false);
     expect($('.land-complete').textContent).toContain('咸共依此十善大地而得成就');
+  });
+  it('讀到一半過來看進度：最上面就有「回到」那一章的按鈕，頁尾的上一頁也是那一章', () => {
+    app.go('ch/3');
+    $('.tb-pearls').click();
+    expect(window.location.hash).toBe('#/land');
+    expect($('[data-action="back"]').textContent).toBe('‹ 回到「離殺生」');
+    expect($('.land').firstElementChild).toBe($('[data-action="back"]')); // 不用往下找
+    expect($('[data-action="prev"]').textContent).toBe('‹ 離殺生');
+    $('[data-action="back"]').click();
+    expect(window.location.hash).toBe('#/ch/3');
+    $('.tb-pearls').click();
+    $('[data-action="prev"]').click();
+    expect(window.location.hash).toBe('#/ch/3');
+  });
+  it('中間繞去目錄或每日十善，還是回得到原來讀的那一章；從配對過來的回配對', () => {
+    app.go('ch/6'); app.go('toc'); app.go('land');
+    expect($('[data-action="back"]').textContent).toBe('‹ 回到「離妄語」');
+    app.go('daily'); app.go('land');
+    $('[data-action="back"]').click();
+    expect(window.location.hash).toBe('#/ch/6');
+    app.go('match'); app.go('land');
+    expect($('[data-action="back"]').textContent).toBe('‹ 回到「十善配對」');
+  });
+  it('照順序讀完過來的人不會看到「回到」；還沒讀過、直接從目錄過來的也沒有', () => {
+    app.go('toc'); app.go('land');
+    expect($('[data-action="back"]')).toBeNull();
+    expect($('[data-action="prev"]').textContent).toBe('‹ 十善大地');
+    app.go('ch/15');
+    $('[data-action="next"]').click();
+    expect(window.location.hash).toBe('#/land');
+    expect($('[data-action="back"]')).toBeNull();
+    expect($('[data-action="prev"]').textContent).toBe('‹ 十善大地');
   });
 });
 
