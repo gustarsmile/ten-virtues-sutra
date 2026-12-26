@@ -230,6 +230,25 @@ describe('可展開的清單（第 13、14 章）', () => {
 });
 
 describe('情境題', () => {
+  it('平常收起來，只留標題和「關｜開」；打開了，換章還是開著；關掉，換章還是關著', () => {
+    const pressed = () => $$('.scenario .marks-btn').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent);
+    app.go('ch/3');
+    expect($$('.scenario .marks-btn').map((b) => b.textContent)).toEqual(['關', '開']);
+    expect($('.scenario h2').textContent).toBe('生活裡的這一條');
+    expect($('.scenario h2').closest('[hidden]')).toBeNull();
+    expect(pressed()).toEqual(['關']);
+    expect($('.scenario .prompt').closest('[hidden]')).toBeTruthy();
+    $('[data-action="scenario-on"]').click();
+    expect(pressed()).toEqual(['開']);
+    expect($('.scenario .prompt').closest('[hidden]')).toBeNull();
+    app.go('ch/4');
+    expect(pressed()).toEqual(['開']);
+    expect($('.scenario .prompt').closest('[hidden]')).toBeNull();
+    $('[data-action="scenario-off"]').click();
+    app.go('ch/3');
+    expect(pressed()).toEqual(['關']);
+    expect($('.scenario .prompt').closest('[hidden]')).toBeTruthy();
+  });
   it('選一個選項就顯示那個選項的回饋，並記下來', () => {
     app.go('ch/3');
     const opts = $$('.scenario .option');

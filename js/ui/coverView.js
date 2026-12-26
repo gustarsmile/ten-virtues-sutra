@@ -20,7 +20,7 @@ export function renderCover(root, ctx) {
     el('p', 'cover-kicker', '互動電子書'),
     el('h1', null, BOOK_TITLE),
     el('p', 'cover-by', SOURCE.translator),
-    el('p', 'cover-intro', '佛陀在海底的龍宮，為龍王講了十件事。全經約 2,400 字，這裡有原文、白話、註解和朗讀，還有 71 顆等你點亮的功德寶珠。'),
+    el('p', 'cover-intro', '佛陀在海底的龍宮，為龍王講了十件事。全經約 2,400 字，這裡有原文、白話、註解、注音、拼音和朗讀，還有 71 顆等你點亮的功德寶珠。'),
   );
 
   const actions = el('div', 'cover-actions');

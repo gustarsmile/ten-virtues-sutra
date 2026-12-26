@@ -7,6 +7,9 @@ export function loadBookFromDisk() {
   return { chapters: read('chapters.json'), glossary: read('glossary.json'), daily: read('daily.json') };
 }
 
+// 注音資料（選配，不在 loadBook 的三份資料裡）
+export const loadZhuyinFromDisk = () => read('zhuyin.json');
+
 // 給 loadBook(fetchJson) 用的假 fetch
 export const fetchJsonFromDisk = async (path) => JSON.parse(readFileSync(path, 'utf8'));
 

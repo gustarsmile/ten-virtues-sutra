@@ -65,7 +65,7 @@ export function renderAbout(root, ctx) {
   page.appendChild(section(
     '白話、註解與情境題',
     el('p', null, '白話、難詞註解、導讀和生活情境題，由蔬米 OMILKYWAY 編寫（有 AI 協助），不是轉載任何一家的譯本。目的是幫初學的人把經文讀懂，難免有不夠精確的地方；義理請以經文本身和善知識的講解為準。'),
-    el('p', null, '情境題沒有標準答案，也不計分。'),
+    el('p', null, '情境題（生活裡的這一條）平常收起來，按「開」才會出現。沒有標準答案，也不計分。'),
   ));
 
   page.appendChild(section(

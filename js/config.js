@@ -14,6 +14,7 @@ export const FEEDBACK_URL = 'https://support.omilkyway.org/frm/zL9XvRKy4Zbcynvq'
 
 export const SAVE_KEY = 'shishanBook.v1';
 export const DAILY_KEY = 'shishanDaily.v1';
+export const PREFS_KEY = 'shishanPrefs.v1'; // 閱讀偏好（標音、情境題要不要展開）。上線之後不能再改
 
 // 十善各自的功德條數（經文：十離惱法、十種可保信法、四種智所讚法……），合計 71 顆寶珠
 export const BENEFIT_COUNTS = [10, 10, 4, 8, 5, 8, 3, 5, 8, 10];
