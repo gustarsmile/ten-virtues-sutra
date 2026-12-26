@@ -124,6 +124,28 @@ describe('注音開關', () => {
   });
 });
 
+describe('「僅供參考」的說明', () => {
+  const note = () => $('.sutra .marks-note');
+  it('開著注音或拼音才出現，關掉就收起來；換章也一樣', () => {
+    app.go('ch/1');
+    expect(note().hidden).toBe(true);
+    toggle().click();
+    expect(note().hidden).toBe(false);
+    expect(note().textContent).toBe('注音、拼音僅供參考。');
+    $('[data-action="marks-pinyin"]').click();
+    expect(note().hidden).toBe(false);
+    app.go('ch/4');
+    expect(note().hidden).toBe(false);
+    $('[data-action="marks-off"]').click();
+    expect(note().hidden).toBe(true);
+  });
+  it('「關於本書」有完整的說明', () => {
+    app.go('about');
+    expect(root.textContent).toContain('注音和拼音僅供參考');
+    expect(root.textContent).toContain('請以他們的讀法為準');
+  });
+});
+
 describe('注音開關的狀態會被記住', () => {
   it('換章、重新開啟都還是開著；關掉也記得', () => {
     app.go('ch/1');

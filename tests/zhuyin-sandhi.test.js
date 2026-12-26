@@ -89,14 +89,15 @@ describe('書裡實際顯示的讀音', () => {
     邪行: 'ㄒㄧㄝˊ ㄒㄧㄥˋ', 梵行: 'ㄈㄢˋ ㄒㄧㄥˋ', 法行: 'ㄈㄚˇ ㄒㄧㄥˋ', 諸菩薩行: 'ㄓㄨ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄥˋ',
     優鉢華香: 'ㄧㄡ ㄅㄛ ㄏㄨㄚ ㄒㄧㄤ', 沮壞: 'ㄐㄩˇ ㄏㄨㄞˋ',
     阿耨多羅三藐三菩提: 'ㄚ ㄋㄡˋ ㄉㄨㄛ ㄌㄨㄛˊ ㄙㄢ ㄇㄧㄠˇ ㄙㄢ ㄆㄨˊ ㄊㄧˊ', 阿修羅: 'ㄚ ㄒㄧㄡ ㄌㄨㄛˊ',
-    供養: 'ㄍㄨㄥˋ ㄧㄤˋ', 敬養: 'ㄐㄧㄥˋ ㄧㄤˋ',
+    供養: 'ㄍㄨㄥˋ ㄧㄤˇ', // 養讀三聲，書的主人 2026-12-26 定的
   };
-  it('人工判斷的二十八個詞', () => {
+  it('人工判斷的二十七個詞', () => {
     for (const [phrase, want] of Object.entries(judged)) expect(shown(phrase), phrase).toBe(want);
     expect(Object.keys(zhuyin.phrases)).toHaveLength(Object.keys(judged).length);
   });
 
   it('照第一個讀音、但容易想成別的音的幾處', () => {
+    expect(shown('敬養')).toBe('ㄐㄧㄥˋ ㄧㄤˇ');
     expect(shown('壽命長遠')).toBe('ㄕㄡˋ ㄇㄧㄥˋ ㄔㄤˊ ㄩㄢˇ');
     expect(shown('長壽無夭')).toBe('ㄔㄤˊ ㄕㄡˋ ㄨˊ ㄧㄠ'); // 《簡編本》「夭」只有ㄧㄠ
     expect(shown('寢覺')).toBe('ㄑㄧㄣˇ ㄐㄩㄝˊ'); // 睡著和醒來；覺是醒，不是睡覺的覺
