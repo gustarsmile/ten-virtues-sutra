@@ -1,5 +1,5 @@
-// 「一」「不」的變調，以及這本書人工判斷的讀音（2026-12-26 起稿；書的主人還沒有逐條看過，
-// 看過之後若有改動，這裡的期望值要跟著改，並在 README「注音」一節記下是誰、什麼時候定的）
+// 「一」「不」的變調，以及這本書人工判斷的讀音（書的主人 2026-12-26 看過清單後同意上線）。
+// 日後若有改動，這裡的期望值要跟著改，並在 README「注音」一節記下是誰、什麼時候定的
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { annotate, applySandhi, annotateForDisplay } from '../js/zhuyin.js';
