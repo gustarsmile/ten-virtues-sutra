@@ -162,7 +162,8 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 
 /* ── 經文 ── */
 .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.sec-tools { display: flex; gap: 8px; }
+.sec-head h2 { flex: none; } /* 「經文」兩個字不折行；空間不夠時是右邊的按鈕折成兩列 */
+.sec-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .passage { margin-bottom: 22px; }
 .raw-line { font-family: var(--serif); font-size: 1.22rem; line-height: 2.05; letter-spacing: 0.05em; color: #1c2726; }
 .plain {

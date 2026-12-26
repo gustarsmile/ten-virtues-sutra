@@ -35,7 +35,16 @@ describe('讀音以注音為準', () => {
     return annotatePinyin(raw, zhuyin)[raw.indexOf(sentence) + sentence.indexOf(ch)];
   };
   const cases = [
-    @@CASES@@
+    // 讀音一律以注音為準（書的主人 2026-12-26 定案），大陸的讀音不同也不改（README「漢語拼音」一節有對照）
+    ['昔時', '昔', 'xí'],
+    ['善知識', '識', 'shì'],
+    ['質直', '質', 'zhí'],
+    ['忍辱', '辱', 'rù'],
+    ['寂然', '寂', 'jí'],
+    ['供養', '養', 'yàng'],
+    ['優鉢華香', '華', 'huā'],
+    ['意樂', '樂', 'yào'],
+    ['離邪行', '行', 'xìng'],
   ];
   for (const [sentence, ch, want] of cases) it(`${sentence}：${ch} ${want}`, () => expect(readingOf(sentence, ch)).toBe(want));
 });

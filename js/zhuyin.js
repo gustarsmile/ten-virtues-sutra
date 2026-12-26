@@ -84,7 +84,8 @@ export function annotate(raw, zhuyin) {
 //   「不」在四聲前面讀二聲（不當 ㄅㄨˊ ㄉㄤˋ）；
 //   「一」在四聲前面讀二聲（一日 ㄧˊ ㄖˋ），在一、二、三聲前面讀四聲（一千 ㄧˋ ㄑㄧㄢ）；
 //   後面緊接著的不是字（標點、句尾）就讀本調；
-//   「一十」的「一」是數字裡十位上的一，讀本調（一十七世 ㄧ ㄕˊ ㄑㄧ ㄕˋ），和「一百」「一千」不同。
+//   「一十」的「一」是數字裡十位上的一，讀本調（一十七世 ㄧ ㄕˊ ㄑㄧ ㄕˋ），和「一百」「一千」不同；
+//   「一者」是「第一項」，序數讀本調（一者、資財盈積 ㄧ ㄓㄜˇ）。
 // 資料（zhuyin.json）和 annotate() 一律是本調，辭典查證也用本調；變調只在顯示的時候套用。
 // 看的是後一個字的本調，回傳新的陣列。
 const toneOf = (reading) => [...reading].find((c) => 'ˊˇˋ'.includes(c)) || (reading.startsWith('˙') ? '˙' : '');
@@ -96,7 +97,7 @@ export function applySandhi(raw, readings) {
     const tone = toneOf(next);
     if (chars[i] === '不' && reading === 'ㄅㄨˋ') return tone === 'ˋ' ? 'ㄅㄨˊ' : reading;
     if (chars[i] === '一' && reading === 'ㄧ') {
-      if (chars[i + 1] === '十') return reading;
+      if (chars[i + 1] === '十' || chars[i + 1] === '者') return reading;
       if (tone === 'ˋ') return 'ㄧˊ';
       return tone === '˙' ? reading : 'ㄧˋ';
     }
